@@ -1,0 +1,86 @@
+/* ==== GRID 3 COLUMN ==== */
+.results-grid{
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 0 2rem;
+  margin-top: 40px;     /* เว้นจาก search bar */
+  margin-bottom: 40px;  /* เว้นจาก footer */
+}
+
+@media (max-width: 1024px){
+  .results-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px){
+  .results-grid{ grid-template-columns: 1fr; }
+}
+
+/* ==== CARD ==== */
+.restaurant-card{
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  text-decoration: none;
+  color: #fff;
+  transition: 0.2s ease;
+  transform: translateY(0);
+  max-width: 380px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.restaurant-card:hover{
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.25);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+/* ==== THUMB ==== */
+.restaurant-thumb{
+  width: 96px;
+  height: 96px;
+  flex: 0 0 96px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.8);
+  background: #111;
+}
+
+.restaurant-thumb img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==== TEXT ==== */
+.restaurant-info{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.restaurant-name{
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.restaurant-meta{
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+/* description สีเทา */
+.restaurant-desc{
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: #b9b9b9;
+  line-height: 1.4;
+}

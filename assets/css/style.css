@@ -1,0 +1,554 @@
+    :root{
+        --bg: #07080f;
+        --panel: #0d0e1c;
+        --muted: #6b7280;
+        --text: #e2e8f0;
+        --brand: #7c5cff;
+        --brand-2: #22c55e;
+        --gold: #f0c040;
+        --ring: 0 0 0 .12rem rgba(124,92,255,.55);
+        --radius: 16px;
+        --shadow: 0 10px 40px rgba(0,0,0,.4);
+        --border: rgba(255,255,255,.08);
+        --glass: rgba(255,255,255,.04);
+    }
+    .btn {
+        outline: none;
+        cursor: pointer;
+        border: none;
+        padding: 0.6rem 1.6rem;
+        margin: 0;
+        font-family: inherit;
+        font-size: 0.95rem;
+        position: relative;
+        display: inline-block;
+        letter-spacing: 0.05rem;
+        font-weight: 700;
+        border-radius: 999px;
+        overflow: hidden;
+
+        background: #15132d;
+        color: black;
+        text-decoration: none;   /* เผื่อโดน a ทับ */
+    }
+
+    .btn span {
+        position: relative;
+        z-index: 10;
+        transition: color 0.4s;
+    }
+
+    .btn:hover span {
+        color: ghostwhite;
+    }
+
+    /* เอฟเฟกต์ดำเลื่อนออกตอน hover */
+    .btn::before,
+    .btn::after {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+
+    .btn::before {
+        content: "";
+        background: #e3bb1c;
+        width: 120%;
+        left: -10%;
+        transform: skew(30deg);
+        transition: transform 0.8s cubic-bezier(0.3, 1, 0.8, 1);
+    }
+
+    .btn:hover::before {
+        transform: translate3d(100%, 0, 0);
+    }
+    .btn--ghost{
+        background: #e3bb1c;
+        color: ghostwhite
+    }
+    .btn--ghost:hover span{
+        color: black;
+    }
+    .btn--ghost::before{
+        background: #15132d;
+    }
+    .btn--icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 48px;          /* กว้าง = สูง */
+        height: 48px;
+        padding: 0;           /* ไม่ให้ padding เพิ่มไซส์ */
+        border-radius: 50%;   /* กลม */
+        font-size: 1.5rem;
+    }
+    *{box-sizing: border-box;}
+    html,body{height: 100%;}
+    body{
+        margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", Arial;
+        background: var(--bg);
+        background-image:
+            radial-gradient(ellipse at 20% 0%, rgba(124,92,255,.08) 0%, transparent 55%),
+            radial-gradient(ellipse at 80% 100%, rgba(34,197,94,.05) 0%, transparent 45%);
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+
+    img{max-width: 100%;display: block;}
+    a{color: inherit; text-decoration: none;}
+    a:hover{text-decoration: none;}
+    .container{width:min(1100px,92%); margin-inline: auto;}
+
+    .skip-link{
+        position:absolute ;left: -9999px; top: auto;width: 1px; overflow: hidden;
+    }
+    .skip-link:focus{
+        position:fixed ; left: 1rem; width: auto; height:auto; padding: .5rem .75rem; background: #fff ;
+        color: #111; border-radius: 8px; z-index: 9999;
+    }
+    .site-header{
+        position: sticky; top: 0; z-index: 100;
+        background: rgba(7,8,15,0.82);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+    }
+    .header-inner{
+        display: flex; align-items: center; justify-content: space-between; padding: .9rem 0;
+    }
+    .brand-logo{
+        width: 160px;
+        height: 60px;
+        display: grid;
+        place-items: center;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .brand-logo-img{
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    .nav{ display: flex; align-items: center; gap: 2.5rem;}
+    .nav a{ opacity:.8; }
+    .nav a:hover{ opacity: 1; }
+
+    .hero{padding: clamp(2rem, 4.5vw, 4rem) 0;}
+    .hero-inner{
+        display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center;
+    }
+    .hero-text h2{ margin: 0 0 .6rem ; font-size: clamp(1.8rem, 3.2vw, 2.4rem);}
+    .hero-text p{ color: var(--muted); margin:0 0 1.2rem;}
+    .hero-action{display: flex; gap: .8rem; flex-wrap: wrap;}
+    .hero-media img{ width: 350px; margin:1rem 3rem 0 ;}
+
+    .roles{padding: 2.5rem 0;}
+    .section-title{ font-size:1.45rem ; margin: 0 0 1.2rem;}
+    .grid-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem ;}
+    .card{
+        background: linear-gradient(160deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.02) 100%);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.2rem; box-shadow: var(--shadow);
+        transition: border-color .2s, box-shadow .2s;
+    }
+    .card:hover{
+        border-color: rgba(124,92,255,.35);
+        box-shadow: 0 10px 40px rgba(124,92,255,.1);
+    }
+    .role-card .card-icon{
+        width: 90px; display: grid; place-items: center; margin-bottom: .6rem;
+    }
+    .card-title{ margin: .2rem 0 .4rem; font-size: 1.2rem;}
+    .card-desc{ color: var(--muted); margin: 0 0 .6rem;}
+    .list{ margin: .2rem 0 1rem; padding-left: 1.5rem; color: var(--muted);}
+    .list li{ margin: .25 0;}
+
+    .site-footer{
+        border-top: 1px solid rgba(255, 255, 255, .06);
+        margin-top: 2rem; padding: 1.2rem 0; color:var(--muted)
+    }
+    .footer-inner{display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+    .footer-nav{ display: flex; gap: 1rem; flex-wrap:wrap ;}
+    .footer-nav a{color: var(--muted);}
+    
+    .hamburger{
+        display: none;
+        font-size: 2rem;
+        background: none;
+        color: var(--text);
+        border: none;
+        cursor: pointer;
+    }
+    .mobile-nav{
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: rgba(13,14,28,0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        width: 100%;
+        padding: 1.5rem;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+    .mobile-link{
+        font-size: 1.2rem;
+        opacity: .8;
+    }
+    .mobile-link:hover{
+        opacity: 1;
+    }
+    @media(max-width: 900px){
+        .nav{
+            display: none;
+        }
+        .hamburger{
+            display: block;
+        }
+        .mobile-nav.show{
+            display: flex;
+        }
+    }
+    .login-box{
+        border: 3px solid #ffffff;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 2rem auto;
+        max-width: 650px;
+        background: #0d0f26;
+        position: relative;
+        }
+    .login-box legend{
+        padding: 0 1rem;
+        font-size: 1.5rem;
+        color:white;
+        font-weight:600;
+    }
+    .login-container{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 2rem;
+        align-items: center;
+        justify-content: space-between;
+        background-color: ghostwhite;
+        border-radius: 15px;
+    }
+    .login-left{
+        padding: 2rem;
+        margin-bottom: 1rem;
+    }
+    .login-left h3{
+        margin-left: 4rem;
+        margin-bottom: 1rem;
+        color: black;
+
+    }
+    .login-left label{
+        color: black;
+    }
+    .login-left input{
+        width: 230px;
+        padding: .6rem .8rem;
+        margin-bottom: .9rem;
+        border: none;
+        border-radius: 30px;
+        background: #e8e6e8;
+        font-size: .9rem;
+    }
+    .btn-row{
+        display: flex;
+        gap: .8rem;
+        padding-top: 1.2rem;
+        max-width: 295px;
+    }
+    .divider{
+        width: 2px;
+        background: rgba(255, 255, 255, 0.135);
+        height: 170px;
+    }
+    .login-right{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .login-logo{
+        width: 175px;
+        height: 175px;
+        border-radius: 10px;
+        object-fit: cover;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(40%, -50%);
+    }
+    .register-box{
+        border: 3px solid #ffffff;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 2rem auto;
+        max-width: 700px;
+        background: #0d0f26;
+        position: relative;
+        }
+    .register-box legend{
+        padding: 0 1rem;
+        font-size: 1.5rem;
+        color:white;
+        font-weight:600;
+    }
+    .register-container{
+        justify-content: space-between;
+        background-color: ghostwhite;
+        border-radius: 15px;
+        max-height: auto;
+        padding: 2rem 2.5rem;
+    }
+    .register-title{
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: black;
+        font-size: 1.3rem;
+        font-weight: 600;
+    }
+    .register-grid{
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .register-container label{
+        width: 100%;
+        padding: .6rem 1rem;
+        color: black;
+        text-align: right;
+        font-weight: 500;
+        
+    }
+    .register-container input{
+        width: 230px;
+        padding: .6rem .8rem;
+        margin-bottom: .9rem;
+        border: none;
+        border-radius: 30px;
+        background: #e8e6e8;
+        font-size: .9rem;
+    }
+    .register-button{
+        margin-bottom: 5px;
+        display: flex;
+        justify-content: center;
+        margin: 0.2rem 0 1.5rem;
+        
+    }
+    .faq-title{
+        text-align: center;
+        font-size: 1.8rem;
+        margin: 2rem 0 3rem;
+        font-weight: 700;
+    }
+    .faq-item{
+        width: 600px;
+        margin: 1rem auto;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+    .faq-question{
+        width: 100%;
+        background: transparent;
+        border: none;
+        padding: 0.9rem 1.2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        color: #000;
+        box-shadow: var(--shadow);
+    }
+    .faq-question .arrow{
+        color: #e3bb1c;
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+    }
+    .faq-item.active .arrow{
+        transform: rotate(180deg);
+    }
+    .faq-answer{
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.3s ease;
+        background: #ffffff;
+    }
+    .faq-answer p{
+        padding: 0.1rem 1rem 2rem;
+        margin: 0;
+        color: #333;
+    }
+    .error{
+        text-align: center;
+        color: red;
+        margin-top: 10px;
+    }
+    .success{
+        color: #3c763d;
+        background: #dff9d8;
+        border: 1px solid #3c763d;
+        margin-bottom: 20px;
+    }
+    .nav-user, .mobile-user{
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .nav-avatar{
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    .nav-username{
+        font-weight: 600;
+    }
+    .profile-box{
+        border: 3px solid #ffffff;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 2rem auto;
+        max-width: 700px;
+        background: #0d0f26;
+        position: relative;
+    }
+    .profile-box legend{
+        padding: 0 1rem;
+        font-size: 1.5rem;
+        color:white;
+        font-weight:600;
+    }
+    .profile-container{
+        justify-content: center;
+        background-color: ghostwhite;
+        border-radius: 15px;
+        max-height: auto;
+        padding: 2rem 2.5rem;
+    }
+    .profile-img{
+        display: block;
+        margin: 0 auto;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    .profile-grid{
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 1rem;
+        align-items: center;
+        margin-top: 2rem;
+        margin-bottom: 3rem;
+    }
+    .profile{
+        width: 100%;
+        padding: .6rem 1rem;
+        color: black;
+        text-align: right;
+        font-weight: 700;
+    }
+    .show-profile{
+        width: 100%;
+        padding: .6rem 1rem;
+        color: black;
+        font-weight: 500;
+    }
+    .profile-button{
+        text-align: center;
+        margin: 1rem;
+    }
+    .profile-btn{
+        margin: 0 3rem;
+    }
+
+
+    /* From Uiverse.io by garerim */ 
+        .searching-input{
+        text-align: center;
+        }
+        .container-input {
+        position: relative;
+        display: inline-block;
+        }
+
+        .input {
+        width: 150px;
+        padding: 10px 0px 10px 40px;
+        border-radius: 9999px;
+        border: solid 1px #333;
+        transition: all .2s ease-in-out;
+        outline: none;
+        opacity: 0.8;
+        }
+
+        .container-input svg {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translate(0, -50%);
+        }
+
+        .input:focus {
+        opacity: 1;
+        width: 700px;
+        }
+
+        .owner-text{
+            text-align: center;
+        }/* From Uiverse.io by vinodjangid07 */ 
+        .owner-btn{
+            text-align: end;
+            margin-right: 10rem;
+        }
+        .owner-container{
+            min-height: 25rem;
+        }
+
+        .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .cat-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #f9f9f9;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        cursor: pointer;
+    }
+    .cat-item:hover {
+        background: #eef2ff;
+        border-color: #7c5cff;
+    }
+        
+
+
+
+    
+

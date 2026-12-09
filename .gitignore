@@ -1,0 +1,12 @@
+# ไฟล์รูปที่ผู้ใช้อัปโหลดผ่านเว็บ (เก็บโฟลเดอร์ไว้ แต่ไม่เอาไฟล์ขึ้น git)
+uploads/*
+!uploads/.gitkeep
+
+# ตั้งค่าเฉพาะเครื่อง
+.vscode/
+.idea/
+
+# ไฟล์ระบบ
+.DS_Store
+Thumbs.db
+desktop.ini
