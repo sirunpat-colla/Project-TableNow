@@ -308,7 +308,3 @@ layout_customer_api.php
 
 **Team Project** — วิชา CPE204 มหาวิทยาลัยศรีนครินทรวิโรฒ
 
-| ชื่อ | GitHub |
-| --- | --- |
-| สิรัญพัชร บุญมา | [@sirunpat-colla](https://github.com/sirunpat-colla) |
-| _(เพิ่มชื่อสมาชิกในทีม)_ | |
